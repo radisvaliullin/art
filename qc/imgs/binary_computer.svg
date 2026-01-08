@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1920"
+   height="1080"
+   viewBox="0 0 1920 1080"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   sodipodi:docname="binary_computer.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="0.95677083"
+     inkscape:cx="960"
+     inkscape:cy="539.83669"
+     inkscape:window-width="2509"
+     inkscape:window-height="1382"
+     inkscape:window-x="51"
+     inkscape:window-y="30"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1"
+     showguides="true"
+     showgrid="false">
+    <inkscape:grid
+       id="grid12"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect45"
+       is_visible="true"
+       lpeversion="1" />
+    <inkscape:path-effect
+       effect="tiling"
+       id="path-effect35"
+       is_visible="true"
+       lpeversion="1.3.1"
+       unit="px"
+       seed="1;1"
+       lpesatellites=""
+       num_rows="1"
+       num_cols="9"
+       gapx="100"
+       gapy="0"
+       offset="0"
+       offset_type="false"
+       scale="0"
+       rotate="0"
+       mirrorrowsx="false"
+       mirrorrowsy="false"
+       mirrorcolsx="false"
+       mirrorcolsy="false"
+       mirrortrans="false"
+       shrink_interp="false"
+       split_items="false"
+       link_styles="false"
+       interpolate_scalex="false"
+       interpolate_scaley="true"
+       interpolate_rotatex="false"
+       interpolate_rotatey="true"
+       random_scale="false"
+       random_rotate="false"
+       random_gap_y="false"
+       random_gap_x="false"
+       transformorigin="" />
+    <inkscape:path-effect
+       effect="tiling"
+       id="path-effect34"
+       is_visible="true"
+       lpeversion="1.3.1"
+       unit="px"
+       seed="1;1"
+       lpesatellites=""
+       num_rows="1"
+       num_cols="4"
+       gapx="100"
+       gapy="0"
+       offset="0"
+       offset_type="false"
+       scale="0"
+       rotate="0"
+       mirrorrowsx="false"
+       mirrorrowsy="false"
+       mirrorcolsx="false"
+       mirrorcolsy="false"
+       mirrortrans="false"
+       shrink_interp="false"
+       split_items="false"
+       link_styles="false"
+       interpolate_scalex="false"
+       interpolate_scaley="true"
+       interpolate_rotatex="false"
+       interpolate_rotatey="true"
+       random_scale="false"
+       random_rotate="false"
+       random_gap_y="false"
+       random_gap_x="false"
+       transformorigin="" />
+    <inkscape:path-effect
+       effect="tiling"
+       id="path-effect33"
+       is_visible="true"
+       lpeversion="1.3.1"
+       unit="px"
+       seed="1;1"
+       lpesatellites=""
+       num_rows="1"
+       num_cols="4"
+       gapx="8"
+       gapy="0"
+       offset="0"
+       offset_type="false"
+       scale="0"
+       rotate="0"
+       mirrorrowsx="false"
+       mirrorrowsy="false"
+       mirrorcolsx="false"
+       mirrorcolsy="false"
+       mirrortrans="false"
+       shrink_interp="false"
+       split_items="false"
+       link_styles="false"
+       interpolate_scalex="false"
+       interpolate_scaley="true"
+       interpolate_rotatex="false"
+       interpolate_rotatey="true"
+       random_scale="false"
+       random_rotate="false"
+       random_gap_y="false"
+       random_gap_x="false"
+       transformorigin="" />
+    <inkscape:path-effect
+       effect="tiling"
+       id="path-effect12"
+       is_visible="true"
+       lpeversion="1.3.1"
+       unit="px"
+       seed="1;1"
+       lpesatellites=""
+       num_rows="1"
+       num_cols="14"
+       gapx="0"
+       gapy="0"
+       offset="0"
+       offset_type="false"
+       scale="0"
+       rotate="0"
+       mirrorrowsx="false"
+       mirrorrowsy="false"
+       mirrorcolsx="false"
+       mirrorcolsy="false"
+       mirrortrans="false"
+       shrink_interp="false"
+       split_items="false"
+       link_styles="false"
+       interpolate_scalex="false"
+       interpolate_scaley="true"
+       interpolate_rotatex="false"
+       interpolate_rotatey="true"
+       random_scale="false"
+       random_rotate="false"
+       random_gap_y="false"
+       random_gap_x="false"
+       transformorigin="" />
+    <inkscape:path-effect
+       effect="tiling"
+       id="path-effect33-0"
+       is_visible="true"
+       lpeversion="1.3.1"
+       unit="px"
+       seed="1;1"
+       lpesatellites=""
+       num_rows="1"
+       num_cols="9"
+       gapx="8"
+       gapy="0"
+       offset="0"
+       offset_type="false"
+       scale="0"
+       rotate="0"
+       mirrorrowsx="false"
+       mirrorrowsy="false"
+       mirrorcolsx="false"
+       mirrorcolsy="false"
+       mirrortrans="false"
+       shrink_interp="false"
+       split_items="false"
+       link_styles="false"
+       interpolate_scalex="false"
+       interpolate_scaley="true"
+       interpolate_rotatex="false"
+       interpolate_rotatey="true"
+       random_scale="false"
+       random_rotate="false"
+       random_gap_y="false"
+       random_gap_x="false"
+       transformorigin="" />
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect45-3"
+       is_visible="true"
+       lpeversion="1" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g39"
+       transform="translate(-27.245509,1.9999961)"
+       style="display:inline">
+      <text
+         xml:space="preserve"
+         style="font-size:53.3333px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:18px;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+         x="457.19693"
+         y="431.31522"
+         id="text1"><tspan
+           sodipodi:role="line"
+           id="tspan1"
+           x="457.19693"
+           y="431.31522"
+           style="letter-spacing:18px;fill:#000000;fill-opacity:1">b b b</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-size:26.6667px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+         x="489.13184"
+         y="440.6824"
+         id="text3"><tspan
+           sodipodi:role="line"
+           id="tspan3"
+           x="489.13184"
+           y="440.6824"
+           style="font-size:26.6667px;letter-spacing:0px">N-1<tspan
+   style="letter-spacing:36.1px"
+   id="tspan18"> </tspan>N-2<tspan
+   style="letter-spacing:36px"
+   id="tspan19"> </tspan>N-3</tspan></text>
+    </g>
+    <g
+       id="g39-2"
+       transform="translate(-29.328836,335.61559)"
+       style="display:inline">
+      <text
+         xml:space="preserve"
+         style="font-size:53.3333px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:18px;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+         x="457.19693"
+         y="431.31522"
+         id="text1-4"><tspan
+           sodipodi:role="line"
+           id="tspan1-6"
+           x="457.19693"
+           y="431.31522"
+           style="letter-spacing:18px;fill:#000000;fill-opacity:1">g g g</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-size:26.6667px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+         x="489.13184"
+         y="440.6824"
+         id="text3-7"><tspan
+           sodipodi:role="line"
+           id="tspan3-5"
+           x="489.13184"
+           y="440.6824"
+           style="font-size:26.6667px;letter-spacing:0px">N-1<tspan
+   style="letter-spacing:38.15px"
+   id="tspan23"> </tspan>N-2<tspan
+   style="letter-spacing:36px"
+   id="tspan24"> </tspan>N-3</tspan></text>
+    </g>
+    <g
+       id="g36"
+       transform="translate(-4.4570835,-2.43433)">
+      <text
+         xml:space="preserve"
+         style="font-size:53.3333px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:18px;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+         x="1052.7655"
+         y="435.74954"
+         id="text2"><tspan
+           sodipodi:role="line"
+           id="tspan2"
+           x="1052.7655"
+           y="435.74954"
+           style="letter-spacing:18px;fill:#000000;fill-opacity:1">b b b b b b b b</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-size:26.6667px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:34px;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+         x="1083.972"
+         y="445.11673"
+         id="text4"><tspan
+           sodipodi:role="line"
+           x="1083.972"
+           y="445.11673"
+           id="tspan5"
+           style="letter-spacing:34px">7 6 5 4 3 2 1 0</tspan></text>
+    </g>
+    <g
+       id="g36-7"
+       transform="translate(-6.5404093,331.18127)">
+      <text
+         xml:space="preserve"
+         style="font-size:53.3333px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:18px;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+         x="1052.7655"
+         y="435.74954"
+         id="text2-1"><tspan
+           sodipodi:role="line"
+           id="tspan2-3"
+           x="1052.7655"
+           y="435.74954"
+           style="letter-spacing:18px;fill:#000000;fill-opacity:1">g g g g g g g g</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-size:26.6667px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:34px;writing-mode:lr-tb;direction:ltr;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+         x="1083.972"
+         y="445.11673"
+         id="text4-4"><tspan
+           sodipodi:role="line"
+           x="1083.972"
+           y="445.11673"
+           id="tspan5-8"
+           style="letter-spacing:34px">7 6 5 4 3 2 1 0</tspan></text>
+    </g>
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:4;stroke-dasharray:none"
+       id="rect12"
+       width="100"
+       height="120"
+       x="377"
+       y="257"
+       inkscape:path-effect="#path-effect12"
+       sodipodi:type="rect"
+       d="M 377,257 H 477 V 377 H 377 Z m 100,0 H 577 V 377 H 477 Z m 100,0 H 677 V 377 H 577 Z m 100,0 H 777 V 377 H 677 Z m 100,0 H 877 V 377 H 777 Z m 100,0 H 977 V 377 H 877 Z m 100,0 h 100 V 377 H 977 Z m 100,0 h 100 v 120 h -100 z m 100,0 h 100 v 120 h -100 z m 100,0 h 100 v 120 h -100 z m 100,0 h 100 v 120 h -100 z m 100,0 h 100 v 120 h -100 z m 100,0 h 100 v 120 h -100 z m 100,0 h 100 v 120 h -100 z"
+       transform="translate(41,101)" />
+    <rect
+       style="fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+       id="rect1"
+       width="1860"
+       height="920"
+       x="29.5"
+       y="129.5" />
+    <text
+       xml:space="preserve"
+       style="font-size:53.3333px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:none;stroke:#000000;stroke-width:1;stroke-dasharray:none"
+       x="96.156784"
+       y="109.44792"
+       id="text10"><tspan
+         sodipodi:role="line"
+         id="tspan9"
+         x="96.156784"
+         y="109.44792"
+         style="font-size:53.3333px;fill:#000000;fill-opacity:1">Binary Computer</tspan></text>
+    <rect
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:12, 12;stroke-dashoffset:0"
+       id="rect11"
+       width="1800"
+       height="280"
+       x="60"
+       y="270" />
+    <rect
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:12, 12;stroke-dashoffset:0"
+       id="rect13"
+       width="1800"
+       height="280"
+       x="60"
+       y="630" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:4;stroke-dasharray:none;stroke-dashoffset:0"
+       id="rect33"
+       width="92"
+       height="112"
+       x="432"
+       y="702"
+       inkscape:path-effect="#path-effect33"
+       sodipodi:type="rect"
+       d="m 432,702 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z"
+       transform="translate(-10)" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:4;stroke-dasharray:none;stroke-dashoffset:0"
+       id="rect33-6"
+       width="92"
+       height="112"
+       x="432"
+       y="702"
+       inkscape:path-effect="#path-effect33-0"
+       sodipodi:type="rect"
+       d="m 432,702 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z m 100,0 h 92 v 112 h -92 z"
+       transform="translate(490)" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0"
+       d="M 478,478 V 702 M 578,478 V 702 M 678,478 V 702 M 778,478 v 224"
+       id="path34"
+       inkscape:path-effect="#path-effect34"
+       inkscape:original-d="M 478,478 V 702"
+       transform="translate(-10)" />
+    <path
+       style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0"
+       d="M 978,478 V 702 M 1078,478 V 702 M 1178,478 V 702 M 1278,478 V 702 M 1378,478 V 702 M 1478,478 V 702 M 1578,478 V 702 M 1678,478 V 702 M 1778,478 V 702"
+       id="path35"
+       inkscape:path-effect="#path-effect35"
+       inkscape:original-d="M 978,478 V 702"
+       transform="translate(-10)" />
+    <text
+       xml:space="preserve"
+       style="font-size:42.6667px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0"
+       x="123.47481"
+       y="399.74841"
+       id="text41"><tspan
+         sodipodi:role="line"
+         id="tspan41"
+         x="123.47481"
+         y="399.74841"
+         style="font-size:42.6667px;letter-spacing:0px;fill:#000000;fill-opacity:1">Register</tspan><tspan
+         sodipodi:role="line"
+         x="123.47481"
+         y="453.08179"
+         style="font-size:37.3333px;letter-spacing:0px;fill:#000000;fill-opacity:1"
+         id="tspan42">(N - bits)</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:42.6667px;font-family:'Courier New';-inkscape-font-specification:'Courier New';letter-spacing:0px;writing-mode:lr-tb;direction:ltr;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-dasharray:none;stroke-dashoffset:0"
+       x="121.32897"
+       y="763.45825"
+       id="text41-5"><tspan
+         sodipodi:role="line"
+         x="121.32897"
+         y="763.45825"
+         style="font-size:42.6667px;letter-spacing:0px;fill:#000000;fill-opacity:1"
+         id="tspan42-6">Circuit</tspan></text>
+    <path
+       style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:6;stroke-dasharray:6, 18;stroke-dashoffset:0"
+       d="m 841.02245,813 h 58.38539"
+       id="path44" />
+    <g
+       id="g45"
+       transform="translate(-10)">
+      <path
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:4;stroke-dasharray:none;stroke-dashoffset:0"
+         d="m 911.39902,329.23244 c -7.20152,10.91138 -11.72481,23.5766 -13.06478,36.58139 -2.24782,21.81577 4.32051,43.47954 6.2711,65.32389 2.28253,25.56171 -1.88822,51.6742 -12.0196,75.25313"
+         id="path45"
+         inkscape:path-effect="#path-effect45"
+         inkscape:original-d="m 911.39902,329.23244 c -4.00653,12.54219 -8.53566,25.08438 -13.06478,36.58139 -4.52912,11.497 4.18073,43.37507 6.2711,65.32389 2.09036,21.94883 -8.01307,49.99456 -12.0196,75.25313"
+         transform="translate(-5.8753049,1.0451824)" />
+      <path
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:4;stroke-dasharray:none;stroke-dashoffset:0"
+         d="m 911.39902,329.23244 c -7.20152,10.91138 -11.72481,23.5766 -13.06478,36.58139 -2.24782,21.81577 4.32051,43.47954 6.2711,65.32389 2.28253,25.56171 -1.88822,51.6742 -12.0196,75.25313"
+         id="path45-3"
+         inkscape:path-effect="#path-effect45-3"
+         inkscape:original-d="m 911.39902,329.23244 c -4.00653,12.54219 -8.53566,25.08438 -13.06478,36.58139 -4.52912,11.497 4.18073,43.37507 6.2711,65.32389 2.09036,21.94883 -8.01307,49.99456 -12.0196,75.25313"
+         transform="translate(-39.40762,0.89476214)" />
+    </g>
+  </g>
+</svg>

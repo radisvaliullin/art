@@ -1,0 +1,217 @@
+\documentclass[tikz]{standalone}
+% not clear why need T1 and fontenc, need clarify.
+\usepackage[T1]{fontenc}
+\usepackage{courier}
+% apply font for whole document
+\renewcommand{\familydefault}{\ttdefault}
+
+\begin{document}
+
+% help command
+% print label (cell and gate) (not generic)
+% we need add % sign in end otherwise latex interprets \n as symbol
+% and add indent to image in final document.
+% we need add % each place what treat as new line
+\newcommand\printLabel{%
+        % print register 0
+        \ifnum \r = 0
+            \ifnum \x < \regBreakCellIdx
+                \draw (\cellX, \cellY) node[font=\scriptsize] {N2\textsuperscript{N}-\idxN};
+                \draw (\gateX, \gateY) node[font=\scriptsize] {N2\textsuperscript{N}-\idxN};
+            \fi
+            \ifnum \x > \regBreakCellIdx
+                \draw (\cellX, \cellY) node[font=\scriptsize] {N2\textsuperscript{N}-N};
+                \draw (\gateX, \gateY) node[font=\scriptsize] {N2\textsuperscript{N}-N};
+            \fi
+        \fi
+        % print register 1
+        \ifnum \r = 1
+            \ifnum \x < \regBreakCellIdx
+                \draw (\cellX, \cellY) node{b\textsubscript{2N-\idxN}};
+                \draw (\gateX, \gateY) node{g\textsubscript{2N-\idxN}};
+            \fi
+            \ifnum \x > \regBreakCellIdx
+                % last element just index N (otherwise N+idx)
+                \ifnum \x = \regCellMaxIdx
+                    \draw (\cellX, \cellY) node{b\textsubscript{N}};
+                    \draw (\gateX, \gateY) node{g\textsubscript{N}};
+                \else
+                    \draw (\cellX, \cellY) node{b\textsubscript{N+\idxZ}};
+                    \draw (\gateX, \gateY) node{g\textsubscript{N+\idxZ}};
+                \fi
+            \fi
+        \fi
+        % print register 2
+        \ifnum \r = 2
+            \ifnum \x < \regBreakCellIdx
+                \draw (\cellX, \cellY) node{b\textsubscript{N-\idxN}};
+                \draw (\gateX, \gateY) node{g\textsubscript{N-\idxN}};
+            \fi
+            \ifnum \x > \regBreakCellIdx
+                \draw (\cellX, \cellY) node{b\textsubscript{\idxZ}};
+                \draw (\gateX, \gateY) node{g\textsubscript{\idxZ}};
+            \fi
+        \fi
+}%
+
+% help command
+% draw brake cell with curved lines and the missed gate dots
+\newcommand\drawBrakeCell{%
+        % curved lines gap
+        \edef\breakLineXgap{.04}
+        \edef\breakLineLeftX{\cellX-\breakLineXgap}
+        \edef\breakLineRightX{\cellX+\breakLineXgap}
+        % cell up and down lines (no need left right, it draw by neighbor cells)
+        \draw (\breakLineLeftX, \cellUpY) -- (\cellLeftX, \cellUpY);
+        \draw (\breakLineLeftX, \cellDownY) -- (\cellLeftX, \cellDownY);
+        \draw (\breakLineRightX, \cellUpY) -- (\cellRightX, \cellUpY);
+        \draw (\breakLineRightX, \cellDownY) -- (\cellRightX, \cellDownY);
+        % curved lines
+        % curve is vertical SIN going from up to down with 2pi domain (2pi is cellYSize)
+        % X - (vertical axis X position + k * sin(x)); sin add curve along vertical axis.
+        % Y - -1*(vertical axis start Y position (cellUpY) + convert x radian proportionally to cellYSize)
+        % Y - (2*pi is \cellYSize); (\x - ?); -> (? = \x * \cellYSize / 2*pi)
+        \draw plot[domain=0:2*pi] ({\breakLineLeftX+0.07*sin(\x r)}, {\cellUpY-\x*\cellYSize/(2*pi)});
+        \draw plot[domain=0:2*pi] ({\breakLineRightX+0.07*sin(\x r)}, {\cellUpY-\x*\cellYSize/(2*pi)});
+
+        % dots
+        \draw[dotted, very thick] (\gateX, \gateDownY) +(-.14,.015) -- +(.14,.015);
+        % helper to draw dots (grid)
+        % \draw[red] (\gateX, \gateY) +(-.5,-.4) -- +(.5,-.4);
+}%
+
+% help command
+% draw one register
+\newcommand\drawRegister{%
+        % draw register cells and circle gates
+        \foreach \x [
+            % Z index from 0 to N-1 (from zero), N index from 1 to N (for N-1, N-2 etc).
+            evaluate=\x as \idxZ using int(\regCellMaxIdx-\x),
+            evaluate=\x as \idxN using int(\x+1)
+        ] in {0,1,...,\regCellMaxIdx}
+        {
+            % cell X
+            \edef\cellX{\regFirstCellX + \x * \cellXSize}
+            \def\cellLeftX{\cellX-\cellXSize/2}
+            \def\cellRightX{\cellX+\cellXSize/2}
+            % gate X
+            \edef\gateX{\cellX}
+            \def\gateLeftX{\gateX-\gateXSize/2}
+            \def\gateRightX{\gateX+\gateXSize/2}
+
+            % draw cells gates and cell-gate connectors (skip break element)
+            \ifnum \x = \regBreakCellIdx
+            \else
+                % draw cells
+                \draw (\cellLeftX,\cellUpY) rectangle (\cellRightX,\cellDownY);
+                % gates
+                \draw (\gateLeftX,\gateUpY) rectangle (\gateRightX,\gateDownY);
+                % connectors (cell to gate)
+                \draw (\cellX, \cellDownY) -- (\gateX, \gateUpY);
+            \fi
+
+            % draw cell and gate labels (skip break element)
+            \printLabel{}
+
+            % draw the register breaking cell
+            \ifnum \x=\regBreakCellIdx
+                \drawBrakeCell{}
+            \fi
+        }
+}%
+
+\begin{tikzpicture}
+    % temporary help grid
+    % \draw [step=.5cm,gray,very thin] (0,0) grid (16,-9);
+
+    % hold image size (exclude crop when convert pdf or include other tex)
+    \def\ImgX{16}
+    \def\ImgY{9}
+    \path (0, 0) rectangle (\ImgX, -\ImgY);
+
+    % Binary Computer representing rectangle
+    % binary computer indent
+    \def\binCompInd{1}
+    \def\binCompIndUp{1.5}
+    \draw (\binCompInd, -\binCompIndUp) rectangle (\ImgX-\binCompInd, -\ImgY+\binCompInd);
+    % Label of binary computer
+    \draw (\binCompInd+.6, -\binCompIndUp+.3) node[anchor=west, font=\large] {Binary Parallel Computer};
+
+    % registers and circuit params
+    \def\zeroRegCellMaxIdx{2}
+    \def\otherRegCellMaxIdx{3}
+    % size
+    \def\cellXSize{.9}
+    \def\cellYSize{1}
+    \def\gateXSize{0.85}
+    \def\gateYSize{0.9}
+    % X Y
+    % first register first cell X Y
+    \def\firstRegCellX{3.9}
+    \def\firstRegCellY{-3.5}
+    % distance between cell and gate
+    \def\cellGateDist{2.5}
+    % first register first gate Y
+    \def\firstRegGateY{\firstRegCellY-\cellGateDist}
+    % set only Cell/Gate Y, X will set dynamically
+    % cell
+    \def\cellY{\firstRegCellY}
+    \def\cellUpY{\cellY+\cellYSize/2}
+    \def\cellDownY{\cellY-\cellYSize/2}
+    % gate
+    \def\gateY{\firstRegGateY}
+    \def\gateUpY{\gateY+\gateYSize/2}
+    \def\gateDownY{\gateY-\gateYSize/2}
+    % gap between neighbor registers
+    \def\regGap{0.24}
+    % distance between neighbor registers first cells
+    \pgfmathsetmacro{\regRegDist}{(\otherRegCellMaxIdx + 1) * \cellXSize + \regGap}
+    % registers break space
+    \def\regBreakSpace{0.55}
+    % find register break dots middle X
+    % right edge of register is first cell X + N-1 cells + half cell
+    % plus we need half break space and and half gap
+    \pgfmathsetmacro{\regBreakDotsX}{\firstRegCellX + (\zeroRegCellMaxIdx + .5)*\cellXSize + .5*(\regBreakSpace + \regGap)}
+    \edef\delta{0}
+
+    % draw registers
+    \foreach \r [
+        evaluate=\r as \idxRZ using int(2-\r),
+    ] in {0,1,2}
+    {
+        % handle 2^N-1 register special case. After highest register should be three dots.
+        \ifnum \r > 0
+            \def\breakSpace{\regBreakSpace}
+            \def\regBreakCellIdx{1}
+            \def\regCellMaxIdx{\otherRegCellMaxIdx}
+            \def\fix{\cellXSize}
+        \else
+            \def\breakSpace{0}
+            \def\regBreakCellIdx{1}
+            \def\regCellMaxIdx{\zeroRegCellMaxIdx}
+            \def\fix{0}
+        \fi
+        % current register first cell X
+        \def\regFirstCellX{\firstRegCellX  + \breakSpace + \r * \regRegDist - \fix}
+        % draw register
+        \drawRegister{}
+        % registers labels and dots between registers
+        \ifnum \r=0
+            \draw (\regFirstCellX + 1*\cellXSize, \cellUpY + .3) node {R\textsubscript{2\textsuperscript{N}-1}};
+        \else
+            \draw (\regFirstCellX + 1.5*\cellXSize, \cellUpY + .3) node {R\textsubscript{\idxRZ}};
+        \fi
+    }
+    % dots between highest register and other
+    \draw[dotted, very thick] (\regBreakDotsX, \cellDownY) +(-.14,.015) -- +(.14,.015);
+    \draw[dotted, very thick] (\regBreakDotsX, \gateDownY) +(-.14,.015) -- +(.14,.015);
+
+    % register and circuit labels
+    \draw (1.45, \firstRegCellY) node[anchor=west, align=center, font=\scriptsize] {2\textsuperscript{N} Registers \\ (N2\textsuperscript{N} - bits)};
+    \draw (1.55, \firstRegGateY) node[anchor=west] {Circuit};
+    % register and circuit border
+    \draw[dashed] (1.4, -2.2) rectangle (14.6, -4.5);
+    \draw[dashed] (1.4, -5) rectangle (14.6, -7.3);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,114 @@
+\documentclass[tikz]{standalone}
+% not clear why need T1 and fontenc, need clarify.
+\usepackage[T1]{fontenc}
+\usepackage{courier}
+% apply font for whole document
+\renewcommand{\familydefault}{\ttdefault}
+
+\begin{document}
+
+\begin{tikzpicture}
+    % temporary help grid
+    % \draw [step=.5cm,gray,very thin] (0,0) grid (16,-9);
+
+    % hold image size (exclude crop when convert pdf or include other tex)
+    \def\ImgX{16}
+    \def\ImgY{9}
+    \path (0, 0) rectangle (\ImgX, -\ImgY);
+
+    % Binary Computer representing rectangle
+    % binary computer indent
+    \def\binCompInd{1}
+    \def\binCompIndUp{1.5}
+    \draw (\binCompInd, -\binCompIndUp) rectangle (\ImgX-\binCompInd, -\ImgY+\binCompInd);
+    % Label of binary computer
+    \draw (\binCompInd+.6, -\binCompIndUp+.3) node[anchor=west, font=\large] {Binary Computer};
+
+    % register and circuit params
+    % size
+    \def\cellXSize{.75}
+    \def\cellYSize{1}
+    \def\gateXSize{0.7}
+    \def\gateYSize{0.8}
+    % X Y
+    \def\firstCellX{4.25}
+    \def\cellY{-3.5}
+    \def\cellUpY{\cellY+\cellYSize/2}
+    \def\cellDownY{\cellY-\cellYSize/2}
+    \def\cellGateYDelta{2.5}
+    \def\gateY{\cellY-\cellGateYDelta}
+    \def\gateUpY{\gateY+\gateYSize/2}
+    \def\gateDownY{\gateY-\gateYSize/2}
+    % draw register cells and circle gates
+    \foreach \x [
+        % Z index from 0 to N-1 (from zero), N index from 1 to N (for N-1, N-2 etc).
+        evaluate=\x as \idxZ using int(13-\x),
+        evaluate=\x as \idxN using int(\x+1)
+    ] in {0,1,2,...,13}
+        {
+            % cell X
+            \edef\cellX{\firstCellX + \x * \cellXSize}
+            \def\cellLeftX{\cellX-\cellXSize/2}
+            \def\cellRightX{\cellX+\cellXSize/2}
+            % gate X
+            \edef\gateX{\cellX}
+            \def\gateLeftX{\gateX-\gateXSize/2}
+            \def\gateRightX{\gateX+\gateXSize/2}
+
+            % draw cells gates and cell-gate connectors (skip x=4 element)
+            \ifnum \x = 4
+            \else
+                % draw cells
+                \draw (\cellLeftX,\cellUpY) rectangle (\cellRightX,\cellDownY);
+                % gates
+                \draw (\gateLeftX,\gateUpY) rectangle (\gateRightX,\gateDownY);
+                % connectors (cell to gate)
+                \draw (\cellX, \cellDownY) -- (\gateX, \gateUpY);
+            \fi
+
+            % draw cell and gate labels (skip x 3,4,5)
+            \ifnum \x < 3
+                \draw (\cellX, \cellY) node{b\textsubscript{N-\idxN}};
+                \draw (\gateX, \gateY) node{g\textsubscript{N-\idxN}};
+            \fi
+            \ifnum \x > 5
+                \draw (\cellX, \cellY) node{b\textsubscript{\idxZ}};
+                \draw (\gateX, \gateY) node{g\textsubscript{\idxZ}};
+            \fi
+
+            % draw the register breaking cell with curved lines and the missed gate dots
+            \ifnum \x=4
+                % curved lines gap
+                \edef\breakLineXgap{.06}
+                \edef\breakLineLeftX{\cellX-\breakLineXgap}
+                \edef\breakLineRightX{\cellX+\breakLineXgap}
+                % 4-th cell
+                \draw (\breakLineLeftX, \cellUpY) -- (\cellLeftX, \cellUpY);
+                \draw (\breakLineLeftX, \cellDownY) -- (\cellLeftX, \cellDownY);
+                \draw (\breakLineRightX, \cellUpY) -- (\cellRightX, \cellUpY);
+                \draw (\breakLineRightX, \cellDownY) -- (\cellRightX, \cellDownY);
+                % curved lines
+                % curve is vertical SIN with 2pi domain
+                % X - (vertical axis X position + k * sin(x)); sin add curve along vertical axis.
+                % Y - -1*(vertical axis start Y position + convert x radian proportionally to curve size)
+                % Y - (2*pi is \cellYSize); (\x - ?); -> (? = \x * \cellYSize / 2*pi)
+                \draw plot[domain=0:2*pi] ({\breakLineLeftX+0.07*sin(\x r)}, {\cellUpY-\x*\cellYSize/(2*pi)});
+                \draw plot[domain=0:2*pi] ({\breakLineRightX+0.07*sin(\x r)}, {\cellUpY-\x*\cellYSize/(2*pi)});
+
+                % dots
+                \draw[dotted, very thick] (\gateX, \gateDownY) +(-.14,.015) -- +(.14,.015);
+                % helper to draw dots (grid)
+                % \draw[red] (\gateX, \gateY) +(-.5,-.4) -- +(.5,-.4);
+            \fi
+        }
+
+    % register and circuit labels
+    \draw (1.4, \cellY) node[anchor=west, align=center] {Register \\ (N - bits)};
+    \draw (1.6, \gateY) node[anchor=west] {Circuit};
+    % register and circuit border
+    \draw[dashed] (1.4, -2.5) rectangle (14.6, -4.5);
+    \draw[dashed] (1.4, -5) rectangle (14.6, -7);
+
+\end{tikzpicture}
+
+\end{document}

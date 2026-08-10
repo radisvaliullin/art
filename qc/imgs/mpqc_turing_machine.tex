@@ -1,0 +1,162 @@
+\documentclass[tikz]{standalone}
+% not clear why need T1 and fontenc, need clarify.
+\usepackage[T1]{fontenc}
+\usepackage{courier}
+% apply font for whole document
+\renewcommand{\familydefault}{\ttdefault}
+
+\begin{document}
+
+% helper
+% non generic
+\newcommand\tTableLabels{%
+        % first cell
+        \pgfmathtruncatemacro{\ok}{and(\x==0, \y==0)}
+        \ifnum \ok>0
+            \draw (\ttCellX-.14, \ttCellY-.14) node[font=\tiny] {Head};
+            \draw (\ttCellX+.14, \ttCellY+.14) node[font=\tiny] {Tape};
+        \fi
+        % right and bottom cells
+        \pgfmathtruncatemacro{\ok}{or(\x==4, \y==4)}
+        \ifnum \ok>0
+            \draw (\ttCellX, \ttCellY-.09) node[font=\tiny] {$\dots$};
+        \fi
+        % head column values
+        \pgfmathtruncatemacro{\ok}{and(\x==0, and(\y>0, \y<4))}
+        \ifnum \ok>0
+            \draw (\ttCellX, \ttCellY) node {S\textsubscript{H\rowIdx}};
+        \fi
+        % tape row values
+        \pgfmathtruncatemacro{\ok}{and(\y==0, and(\x>0, \x<4))}
+        \ifnum \ok>0
+            \draw (\ttCellX, \ttCellY) node {S\textsubscript{T\colIdx}};
+        \fi
+        % table head/tape values
+        \pgfmathtruncatemacro{\ok}{and(and(\x>0, \x<4), and(\y>0, \y<4))}
+        \ifnum \ok>0
+            \ifnum \x=1
+                \def\prm{$^\prime$}
+            \fi
+            \ifnum \x=2
+                \def\prm{$^{\prime\prime}$}
+            \fi
+            \ifnum \x=3
+                \def\prm{$^{\prime\prime\prime}$}
+            \fi
+            \draw (\ttCellX, \ttCellY) node {S\textsubscript{H\rowIdx\prm}};
+        \fi
+}%
+
+\begin{tikzpicture}
+    % temporary help grid
+    % \draw [step=.5cm,gray,very thin] (0,0) grid (16,-9);
+
+    % hold image size (exclude crop when convert pdf or include other tex)
+    \def\ImgX{16}
+    \def\ImgY{9}
+    \path (0, 0) rectangle (\ImgX, -\ImgY);
+
+    % Turing machine representing rectangle
+    % indent
+    \def\tmInd{1}
+    \def\tmIndUp{1.5}
+    \draw (\tmInd, -\tmIndUp) rectangle (\ImgX-\tmInd, -\ImgY+\tmInd);
+    % Label of Turing Machine
+    \draw (\tmInd+.6, -\tmIndUp+.3) node[anchor=west, font=\large] {Turing Machine};
+
+    % tape
+    \def\tpFirstCellX{12.2}
+    \def\tpFirstCellY{-2.9}
+    \def\tpCellWidth{2.4}
+    \def\tpCellHeight{.65}
+    \def\tpCellX{\tpFirstCellX}
+    \def\tpCellLeftX{\tpCellX-\tpCellWidth/2}
+    \def\tpCellRightX{\tpCellX+\tpCellWidth/2}
+    \def\tpCellZeroIdxY{\tpFirstCellY-2*\tpCellHeight}
+    % tape cells
+    \foreach \x [
+        evaluate=\x as \idx using int(abs(\x-2))
+    ] in {0,1,...,6}
+    {
+        \def\tpCellY{\tpFirstCellY-\x*\tpCellHeight}
+        \def\tpCellUpY{\tpCellY+\tpCellHeight/2}
+        \def\tpCellDownY{\tpCellY-\tpCellHeight/2}
+
+        \draw (\tpCellLeftX, \tpCellUpY) rectangle (\tpCellRightX, \tpCellDownY);
+        \ifnum \x < 2
+            \def\sign{-}
+        \else
+            \def\sign{}
+        \fi
+        \draw (\tpCellX, \tpCellY) node {S\textsubscript{{\sign}T\idx}};
+
+        % tape tails
+        \def\tailLen{.4}
+        \ifnum \x=0
+            \draw (\tpCellLeftX, \tpCellUpY) -- +(0, \tailLen);
+            \draw (\tpCellRightX, \tpCellUpY) -- +(0, \tailLen);
+        \fi
+        \ifnum \x=6
+            \draw (\tpCellLeftX, \tpCellDownY) -- +(0, -\tailLen);
+            \draw (\tpCellRightX, \tpCellDownY) -- +(0, -\tailLen);
+        \fi
+    }
+
+    % Head
+    \def\headLeftUpX{2.4}
+    \def\headLeftUpY{-2.5}
+    \def\headWidth{7}
+    \def\headHeight{4.8}
+    \draw (\headLeftUpX, \headLeftUpY) -- (\headLeftUpX + \headWidth, \headLeftUpY) -- (\tpCellLeftX, \tpCellZeroIdxY)
+        -- (\headLeftUpX+\headWidth, \headLeftUpY - \headHeight)
+        -- (\headLeftUpX,\headLeftUpY-\headHeight) -- cycle;
+    % Head State
+    \def\headStateLeftUpX{\headLeftUpX+.4}
+    \def\headStateLeftUpY{\headLeftUpY-.4}
+    \def\headStateWidth{6.4}
+    \def\headStateHeight{.8}
+    \def\headStateX{\headStateLeftUpX+\headStateWidth/2}
+    \def\headStateY{\headStateLeftUpY-\headStateHeight/2}
+    \draw (\headStateLeftUpX, \headStateLeftUpY) rectangle +(\headStateWidth, -\headStateHeight);
+    \draw (\headStateX, \headStateY) node[font=\large] {S\textsubscript{H}};
+    % Transformation Table
+    \def\tTableX{\headStateX+.2}
+    \def\tTableY{\headStateY-2.2}
+    \def\tTableWidth{4}
+    \def\tTableHeight{3}
+    \def\tTableUpX{\tTableX-\tTableWidth/2}
+    \def\tTableUpY{\tTableY+\tTableHeight/2}
+    \draw (\tTableUpX, \tTableUpY) rectangle +(\tTableWidth, -\tTableHeight);
+    % table cells
+    \def\ttCellNum{5}
+    \def\ttCellWidth{\tTableWidth/\ttCellNum}
+    \def\ttCellHeight{\tTableHeight/\ttCellNum}
+    \def\ttFirstCellX{\tTableUpX+\ttCellWidth/2}
+    \def\ttFirstCellY{\tTableUpY-\ttCellHeight/2}
+    \foreach \x [
+        evaluate=\x as \colIdx using int(\x-1)
+    ] in {0,1,...,4}
+    {
+        \def\ttCellX{\ttFirstCellX + \x*\ttCellWidth}
+        \foreach \y [
+            evaluate=\x as \rowIdx using int(\y-1),
+        ] in {0,1,...,4}
+        {
+            \def\ttCellY{\ttFirstCellY - \y*\ttCellHeight}
+            \draw (\ttCellX, \ttCellY) +(-\ttCellWidth/2, \ttCellHeight/2) rectangle +(\ttCellWidth/2, -\ttCellHeight/2);
+            % labels
+            \tTableLabels{}
+        }
+    }
+    % table first cell divide line
+    \draw (\ttFirstCellX, \ttFirstCellY) +(-\ttCellWidth/2, \ttCellHeight/2) -- +(\ttCellWidth/2, -\ttCellHeight/2);
+    % table label
+    \draw (\tTableUpX-1.7, \tTableY) node[anchor=west, align=center, font=\footnotesize] {Transfor- \\ mation \\ rules \\ table };
+    % head label
+    \draw (\headLeftUpX+1, \headLeftUpY+.4) node[anchor=west, font=\large] { Head };
+    % tape label (on same level as head label)
+    \draw (\tpFirstCellX, \headLeftUpY+.4) node[font=\large] { Tape };
+
+\end{tikzpicture}
+
+\end{document}

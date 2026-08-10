@@ -1,0 +1,90 @@
+\documentclass[tikz]{standalone}
+% not clear why need T1 and fontenc, need clarify.
+\usepackage[T1]{fontenc}
+\usepackage{courier}
+% apply font for whole document
+\renewcommand{\familydefault}{\ttdefault}
+% for control arrowhead size
+\usetikzlibrary {arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}
+    % temporary help grid
+    % \draw [step=.5cm,gray,very thin] (0,0) grid (16,-9);
+
+    % hold image size (exclude crop when convert pdf or include other tex)
+    \def\ImgX{16}
+    \def\ImgY{9}
+    \path (0, 0) rectangle (\ImgX, -\ImgY);
+
+    % Quantum Computer
+    % params
+    \def\qcWidth{6}
+    \def\qcHeight{5.6}
+    \def\qcX{\ImgX/2}
+    \def\qcY{-\ImgY/2}
+    % QC frame and label
+    \draw (\qcX,\qcY) +(-\qcWidth/2, \qcHeight/2) rectangle +(\qcWidth/2, -\qcHeight/2);
+    \draw (\qcX, \qcY) +(0, \qcHeight/2 + .2) node {Quantum Computer};
+    % QC state
+    % use pgf math macro to precompute at define time
+    \pgfmathsetmacro{\qcStateWidth}{\qcWidth-1.2}
+    \def\qcStateHeight{.8}
+    \def\qcStateX{\qcX}
+    % qc state Y position calc from up edge of qc
+    \def\qcStateY{\qcY+\qcHeight/2-\qcStateHeight/2-.8}
+    % draw qc state and label
+    \draw (\qcStateX, \qcStateY) +(-\qcStateWidth/2, \qcStateHeight/2) rectangle +(\qcStateWidth/2, -\qcStateHeight/2);
+    \draw (\qcStateX,\qcStateY) node {State (Register)};
+    % QC transformer (gate)
+    \def\qcTrWidth{3.2}
+    \def\qcTrHeight{2.4}
+    \def\qcTrX{\qcX}
+    \def\qcTrY{\qcY-.8}
+    % draw qc tr and label
+    \draw (\qcTrX, \qcTrY) +(-\qcTrWidth/2, \qcTrHeight/2) rectangle +(\qcTrWidth/2, -\qcTrHeight/2);
+    \draw (\qcTrX, \qcTrY) node[anchor=north, align=center] {Transformer \\ (gate)};
+    % qc tr state
+    \def\outerStateWidth{1.6}
+    \def\outerStateHeight{.8}
+    \def\qcTrStateY{\qcTrY + .5}
+    \draw (\qcTrX, \qcTrStateY) +(-\outerStateWidth/2, \outerStateHeight/2) rectangle +(\outerStateWidth/2, -\outerStateHeight/2);
+    \draw (\qcTrX, \qcTrStateY) node {State};
+
+    % Input Computer
+    \def\inCompWidth{3}
+    \def\inCompHeight{1.5}
+    % calc X position as distance between qc and inComp
+    \def\inQCDist{5.2}
+    \def\inCompX{\qcX-\inQCDist}
+    \def\inCompY{\qcStateY}
+    % draw inComp and label
+    \draw (\inCompX, \inCompY) +(-\inCompWidth/2, \inCompHeight/2) rectangle +(\inCompWidth/2, -\inCompHeight/2);
+    \draw (\inCompX, \inCompY) +(0, \inCompHeight/2 +.2) node {Input Computer};
+    % input computer state
+    \draw (\inCompX,\inCompY) +(-\outerStateWidth/2, \outerStateHeight/2) rectangle +(\outerStateWidth/2, -\outerStateHeight/2);
+    \draw (\inCompX,\inCompY) node {State};
+
+    % Output Computer
+    \def\outCompWidth{\inCompWidth}
+    \def\outCompHeight{\inCompHeight}
+    \def\outCompX{\qcX+\inQCDist}
+    \def\outCompY{\qcStateY}
+    % draw out comp and label
+    \draw (\outCompX, \outCompY) +(-\outCompWidth/2, \outCompHeight/2) rectangle +(\outCompWidth/2, -\outCompHeight/2);
+    \draw (\outCompX, \outCompY) +(0, \outCompHeight/2 +.2) node {Output Computer};
+    % output computer state
+    \draw (\outCompX,\outCompY) +(-\outerStateWidth/2, \outerStateHeight/2) rectangle +(\outerStateWidth/2, -\outerStateHeight/2);
+    \draw (\outCompX,\outCompY) node {State};
+
+    % connector arrows
+    % in comp to qc state
+    \draw[-{>[length=1.2mm]}] (\inCompX+\outerStateWidth/2, \inCompY) -- (\qcStateX-\qcStateWidth/2, \qcStateY);
+    % out comp to qc state
+    \draw[-{>[length=1.2mm]}] (\outCompX-\outerStateWidth/2, \inCompY) -- (\qcStateX+\qcStateWidth/2, \qcStateY);
+    % transformer state to qc state
+    \draw[-{>[length=1.2mm]}] (\qcTrX, \qcTrStateY+\outerStateHeight/2) -- (\qcStateX, \qcStateY-\qcStateHeight/2);
+
+\end{tikzpicture}
+
+\end{document}

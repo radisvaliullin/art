@@ -22,3 +22,17 @@ gen-sha256-qc-math-principals:
 # need use bash -c otherwise make try execute each subcomand in subshell as result it returns wrong value.
 gen-p2pkh-qc-math-principals:
 	@bash -c "(printf '\x00' && openssl dgst -sha256 -binary ./qc/math_principals_of_quantum_computer.tex ./qc/imgs/mpqc_binary_computer.tex ./qc/imgs/mpqc_binary_parallel_computer.tex ./qc/imgs/mpqc_turing_machine.tex ./qc/imgs/mpqc_everything_is_computer.tex | openssl dgst -rmd160 -binary) | base58 -c && echo"
+
+ltx-gen-pdf-qc-math-principals:
+	@pdflatex --output-directory=build --jobname=out ./qc/math_principals_of_quantum_computer.tex
+	@cp ./build/out.pdf ./qc/math_principals_of_quantum_computer.pdf
+
+ltx-gen-svg-qc-math-principals:
+	@latex --output-directory=build --jobname=out qc/imgs/mpqc_binary_computer.tex
+	@dvisvgm ${SVG_ZOOM} --no-fonts --bbox=papersize build/out.dvi -o qc/imgs/mpqc_binary_computer.svg
+	@latex --output-directory=build --jobname=out qc/imgs/mpqc_binary_parallel_computer.tex
+	@dvisvgm ${SVG_ZOOM} --no-fonts --bbox=papersize build/out.dvi -o qc/imgs/mpqc_binary_parallel_computer.svg
+	@latex --output-directory=build --jobname=out qc/imgs/mpqc_turing_machine.tex
+	@dvisvgm ${SVG_ZOOM} --no-fonts --bbox=papersize build/out.dvi -o qc/imgs/mpqc_turing_machine.svg
+	@latex --output-directory=build --jobname=out qc/imgs/mpqc_everything_is_computer.tex
+	@dvisvgm ${SVG_ZOOM} --no-fonts --bbox=papersize build/out.dvi -o qc/imgs/mpqc_everything_is_computer.svg
